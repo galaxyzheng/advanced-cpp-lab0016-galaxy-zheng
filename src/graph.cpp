@@ -25,7 +25,10 @@ std::size_t Graph::edgeCount() const noexcept {
 }
 
 bool Graph::addVertex(const Vertex& vertex) {
-    (void)vertex;
+    if (adjacency_.find(vertex) != adjacency_.end()) return false;
+    std::unordered_map<Vertex, int> noedge;
+    adjacency_.insert(std::pair(vertex, noedge));
+    return true;
     throw std::logic_error("Student implementation required: addVertex");
 }
 
